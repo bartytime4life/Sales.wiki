@@ -1,4 +1,4 @@
-Sales has no uninstall button. Its default order database lives outside the program folder. **Locate the actual database and verify a backup before deleting files.** If you chose a custom data path inside the program folder, removing the program would remove your orders too.
+Sales does not appear in the Windows list of installed apps and has no uninstall button. You remove it with a few steps. **Deleting the program does not delete your orders.** You decide about those at the end.
 
 <img src="https://raw.githubusercontent.com/wiki/bartytime4life/Sales/images/uninstall-paths.png" alt="Three paths: only tried the demo, Sales on its own, and Sales in the suite. The steps are written out below." width="860">
 
@@ -12,23 +12,13 @@ Sales has no uninstall button. Its default order database lives outside the prog
 
 ## Before you remove a real workspace
 
-Use the host account and the same settings that start Sales. On Windows this read-only check locates the expected file for the current shell. Check any launch script overrides separately.
-
-```powershell
-$folder = if ($env:SALES_HOME) { $env:SALES_HOME } else { Join-Path $HOME '.barta-sales' }
-Get-Item -LiteralPath (Join-Path $folder 'sales.sqlite') |
-  Select-Object FullName, Length, LastWriteTime
-```
-
-On Linux check the service account and its environment file. If you cannot locate the expected database, pause here. Keep the shared site, private data folder and Central archives separate from any program files you plan to remove.
-
 1. **Settle open orders.** Under **Orders**, look for **Sending**, **Retry needed** and **Check records**. Finish them, or note them for whoever takes over. Orders already sent keep going in Demand Desk.
 2. **Save a readable copy.** Choose **All orders** and the export button to download a CSV. Print or save as PDF any quote or order you need to keep. The CSV is a report and cannot be loaded back in.
 3. **Make a last backup** and [check that it opens](https://github.com/bartytime4life/Sales/wiki/Backup-and-Restore#check-that-a-backup-works).
 
 ## Stop Sales
 
-Save open work and wait for sends and backups to finish. Press Ctrl+C in the Sales server window. Closing a browser tab leaves the server running.
+Close the Sales window, or press Ctrl+C in it.
 
 After an automatic update, Sales can be running without a window. If [http://127.0.0.1:4360/](http://127.0.0.1:4360/) still opens, find it in PowerShell:
 
@@ -38,10 +28,10 @@ Get-NetTCPConnection -LocalPort 4360 -State Listen |
   Select-Object ProcessId, CommandLine
 ```
 
-Confirm the process belongs to this Sales installation. Other suite apps also use `server.mjs`. If you cannot identify it, leave it running and ask the host operator. For a confirmed background instance, enter its actual process ID and review the prompt:
+Check that the command line mentions `server.mjs`. Then stop that one process, using its number:
 
 ```powershell
-Stop-Process -Id (Read-Host 'Sales process ID') -Confirm
+Stop-Process -Id 12345
 ```
 
 Use your own port if you changed `SALES_PORT`.
@@ -52,7 +42,7 @@ Use your own port if you changed `SALES_PORT`.
 2. Delete the folder you extracted.
 3. If no other suite app is on the PC, delete `%LOCALAPPDATA%\CentralStorage\Node` if it exists. This is the private Node.js the demo may have downloaded.
 
-Demo orders disappear when the server stops. Any downloaded ZIP, exported CSV or printed PDF remains wherever you saved it. If you used **Install.cmd** or **Launch.cmd**, check for backup setup and follow the applicable Windows section instead.
+The demo kept its records in memory, so nothing else is left. If you ever used **Launch.cmd**, follow the next section instead.
 
 ## Remove Sales on its own
 
@@ -68,9 +58,9 @@ Use this only when no other suite app is on the PC.
    Windows asks you to confirm. You can also delete it in **Task Scheduler**.
 3. Delete the Sales folder.
 4. Delete the `Business-Central-storage-Backup` folder beside it.
-5. If nothing else depends on them, remove only the private runtime folders you identified during [installation](https://github.com/bartytime4life/Sales/wiki/Installation#what-gets-put-on-the-pc). Leave system Node.js and Python in place.
-   - `%LOCALAPPDATA%\CentralStorage\Node`
-   - `%LOCALAPPDATA%\Business Central Storage Backup\Runtime`
+5. Delete the private runtimes, if they exist:
+   - `%LOCALAPPDATA%\CentralStorage`
+   - `%LOCALAPPDATA%\Business Central Storage Backup`
 6. [Clean up settings and access](#clean-up-settings-and-access).
 7. [Decide about your data](#decide-about-your-data).
 
@@ -147,10 +137,6 @@ If you later delete `.barta-sales`, repeat steps 4 and 5.
 - **Browsers.** Clear the site data for the Sales address in each browser. It can hold unsaved drafts.
 - **Google Drive.** If you connected draft sync, drafts are also in **Business Suite Drafts** in that Drive.
 
-## Verify removal
-
-Check that the old Sales address no longer shows the order book and the Sales process has stopped. Confirm that any retired shortcuts, service or proxy routes are gone. If other suite apps remain, run **Back up now** and confirm the new archive covers every retained app. Preserve the previous verified archive until those checks pass.
-
 ## Decide about your data
 
 | Folder | Holds | Before you delete it |
@@ -159,6 +145,6 @@ Check that the old Sales address no longer shows the order book and the Sales pr
 | `%USERPROFILE%\Central Storage Backups` | Backup archives of every suite app, and drafts | Keep it if any suite app remains |
 | Your shared site folder, such as `C:\SiteData` | Records of the other apps, not of Sales | Keep it unless the whole suite is gone |
 
-**If you might come back**, keep the complete data home and its matching site records in a safe, private place. Reinstall Sales, restore the original settings and folders before first start, and [check your recovered records](https://github.com/bartytime4life/Sales/wiki/Backup-and-Restore#restore-for-real).
+**If you might come back**, keep `.barta-sales` in a safe, private place. Reinstall Sales, put the folder back before the first start, and your orders and accounts are there again.
 
 **If you are sure**, delete the folder. This cannot be undone. Backup archives and cloud copies also contain the orders, so delete those too if the data must be gone.

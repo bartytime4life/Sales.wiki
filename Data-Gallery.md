@@ -2,10 +2,6 @@ What the records in Sales can tell you, drawn out. Every figure on this page com
 
 ## The order book
 
-[Explore the fictional orders](https://github.com/bartytime4life/Sales/wiki/Order-Review) · [Print the one-page brief](https://raw.githubusercontent.com/wiki/bartytime4life/Sales/images/sales-brief.pdf)
-
-The final column combines quotes and bookings for comparison. Only the first two dollar columns count toward the $33,600 booked.
-
 <img src="https://raw.githubusercontent.com/wiki/bartytime4life/Sales/images/order-book.png" alt="Order book by status and by customer" width="860">
 
 | Customer | Sent to Desk | Confirmed | Open quotes | Total |
