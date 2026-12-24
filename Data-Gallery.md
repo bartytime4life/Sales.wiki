@@ -1,4 +1,6 @@
-What the records in Sales can tell you, drawn out. Every figure on this page comes from the fictional records in the demo, except the traced order, which comes from the automated suite test. The app shows this information as totals, lists and order details, not as these charts.
+Open [Insights](https://github.com/bartytime4life/Sales/wiki/User-Guide#read-insights) in Sales to explore deadlines, customer bookings and delivery progress. Every figure here comes from the fictional demo except the traced order, which comes from the automated suite test.
+
+<img src="https://raw.githubusercontent.com/wiki/bartytime4life/Sales/images/insights.png" alt="Interactive delivery calendar, customer rankings and dispatch progress" width="860">
 
 ## The order book
 
