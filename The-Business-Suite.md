@@ -1,4 +1,4 @@
-Sales is one of eight apps. Each does one job and works by itself. Together they follow an order from the first quote to the invoice.
+Sales is one of eight apps that work together. Each does one job and works by itself. Together they follow an order from the first quote to the invoice. The suite installer also adds Maintenance, Compliance & Safety, and Continuing Education & Training, which keep separate records.
 
 <img src="https://raw.githubusercontent.com/wiki/bartytime4life/Sales/images/suite-map.png" alt="Sales sends orders to Demand Desk, which feeds Purchasing and Shipping, which feed Accounting. Operations, Workflow and Central Storage Backup support them all" width="860">
 
