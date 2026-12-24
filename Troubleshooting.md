@@ -15,6 +15,7 @@ node scripts/check-site.mjs
 | Message | What to do |
 | --- | --- |
 | `database is locked` | Sales is already running for this account. Open [http://127.0.0.1:4360/](http://127.0.0.1:4360/). It may have [no window after an update](https://github.com/bartytime4life/Sales/wiki/Uninstall#stop-sales) |
+| `More than one Sales folder: …` | Two folders in your user folder have orders. Set [SALES_HOME](https://github.com/bartytime4life/Sales/wiki/Settings#storage) to the one with your latest orders, or stop Sales and rename the other by adding `-old` to the end |
 | `EADDRINUSE` | Another program uses the port. Close the other copy of Sales or the demo, or set `SALES_PORT` |
 | `Start locally without SALES_ORIGIN and create the first manager first.` | Remove `SALES_ORIGIN`, start Sales, create the manager, then set it again |
 | `Restore the original SALES_DATA_ROOT for this Sales database.` | This database belongs to a different site. Point `SALES_DATA_ROOT` back to that site folder. Do not edit the site ID to get past this |
