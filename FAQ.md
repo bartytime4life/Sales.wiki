@@ -36,7 +36,7 @@ The apps' records disagree, or one is missing. [See what to check](https://githu
 Booked value is what the customer originally ordered. Credits belong in Accounting.
 
 **I forgot my password.**
-There is no reset. A manager can disable the old account and add a new one. [More about accounts](https://github.com/bartytime4life/Sales/wiki/User-Guide#add-your-team).
+A manager can disable the old account and add a new one. A manager who made a recovery code can choose a new password on the sign-in page. [More about accounts](https://github.com/bartytime4life/Sales/wiki/User-Guide#add-your-team).
 
 ## Looking after it
 
